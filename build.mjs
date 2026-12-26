@@ -25,7 +25,8 @@ const bar = (v, max) => '<div class="t"><i style="left:0;width:' + Math.max(0.6,
 const span = (y, max) => '<div class="t k"><i style="left:' + ((y.low / max) * 100).toFixed(1) + '%;width:' + Math.max(0.8, ((y.high - y.low) / max) * 100).toFixed(1) + '%"></i><u style="left:' + ((y.median / max) * 100).toFixed(1) + '%"></u></div>';
 const table = (cap, head, rows) => '<div class="scroll"><table aria-label="' + h(cap) + '"><thead><tr>' + head.map((x) => '<th scope="col"' + (x[1] ? ' class="' + x[1] + '"' : '') + '>' + (x[0] || '<span aria-hidden="true"></span>') + '</th>').join('') + '</tr></thead><tbody>' + rows.join('') + '</tbody></table></div>';
 const counts = (cap, label, list, name) => { const max = list[0]?.[1] || 1; return table(cap, [[label], ['Open jobs', 'r'], ['', 'b']], list.map(([a, v]) => '<tr><td>' + name(a) + '</td><td class="r">' + n(v) + '</td><td class="b">' + bar(v, max) + '</td></tr>')); };
-const tool = (text) => '<div class="note"><p><strong>Need the jobs behind these numbers?</strong> ' + text + ' The <a href="' + cfg.tool + '">Career Site Jobs API</a>, by the makers of this report, returns the individual postings with full descriptions, pay and apply links.</p></div>';
+const rapid = 'https://rapidapi.com/arivers81z/api/';
+const tool = (text) => '<div class="note"><p><strong>Need the jobs behind these numbers?</strong> ' + text + ' The <a href="' + cfg.tool + '">Career Site Jobs API</a>, by the makers of this report, returns the individual postings with full descriptions, pay and apply links. Pay per job on Apify, or use it on <a href="' + rapid + 'career-site-jobs-api7">RapidAPI</a>: 250 jobs a month free, or 20,000 jobs a month for $45. Only need pay by job title and place? The <a href="' + rapid + 'salary-data-api">Salary Data API</a> starts free.</p></div>';
 const pages = [];
 function page(slug, title, description, body, ld) {
   const url = base + slug; pages.push(url); const up = slug ? '../' : '';
